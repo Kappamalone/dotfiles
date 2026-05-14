@@ -25,6 +25,7 @@ TODO: need to setup commands to set tab local project root dir
 ### Random useful commands
 
 - `rr`-> record replay
+  - should utilise `watch` more often
 - `ss -tlnp` -> list out all listening sockets 
 - `strace ...` -> trace system calls
 
