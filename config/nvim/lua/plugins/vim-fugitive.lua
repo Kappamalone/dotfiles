@@ -4,7 +4,8 @@ return {
     enabled = true,
     lazy = false,
     keys = {
-      { "<leader>gg", "<cmd>aboveleft vertical Git<cr>", desc="Fugitive: git status"},
+      -- { "<leader>gg", "<cmd>aboveleft vertical Git<cr>", desc="Fugitive: git status"},
+      { "<leader>gg", "<cmd>Git<cr>", desc="Fugitive: git status"},
       { "<leader>gd", "<cmd>Gvdiffsplit HEAD<cr>", desc="Fugitive: diff fugitive object vs HEAD"},
       -- not using, but i think i wanna use it when going through git log
       { "<leader>gD", "<cmd>tab Gvdiffsplit HEAD<cr>", desc="Fugitive: diff fugitive object vs HEAD (tab)"},

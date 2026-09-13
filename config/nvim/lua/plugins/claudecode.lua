@@ -2,8 +2,11 @@ return {
   {
     "coder/claudecode.nvim",
     opts = {
+      terminal_cmd = "claude --permission-mode auto",
       terminal = {
-        split_width_percentage = 0.45,
+        -- Custom provider: a real `:vsplit` (Neovim decides the width, no
+        -- winfixwidth). See lua/util/claude_terminal.lua.
+        provider = require("util.claude_terminal"),
       },
       diff_opts = {
         open_in_new_tab = true,

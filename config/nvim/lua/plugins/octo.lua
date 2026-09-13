@@ -23,6 +23,6 @@ return {
   },
   opts = {
     default_to_projects_v2 = false,
-    github_hostname = "github-fw.tesla.com",
+    github_hostname = "REDACTED",
   },
 }

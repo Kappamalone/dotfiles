@@ -1,7 +1,5 @@
 local M = {}
 
-local dap = require("dap")
-
 -- TODO: think long and hard about how cwd should actually be Lazyvim.root() (look at compile module)
 -- TODO: hardware breakpoints / watch statements
 -- TODO: consider nvim-dap-view
@@ -75,6 +73,7 @@ function M.dap_run()
   local binary = ensure_binary()
   if not binary then return end
 
+  local dap = require("dap")
   dap.run({
     name = "Debug binary",
     type = "cppdbg",
@@ -92,6 +91,15 @@ function M.dap_run()
   })
 end
 
+-- <leader>dd
+-- Normal debugging run
+function M.gdb_terminal()
+  local binary = ensure_binary()
+  if not binary then return end
+
+  vim.cmd("vertical terminal gdb -q " .. vim.fn.shellescape(binary))
+end
+
 -- <leader>da
 -- Debug binary with arguments
 function M.dap_run_with_args()
@@ -106,6 +114,7 @@ function M.dap_run_with_args()
     args = vim.fn.split(argstr, " ")
   end
 
+  local dap = require("dap")
   dap.run({
     name = "Debug binary (args)",
     type = "cppdbg",

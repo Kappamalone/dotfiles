@@ -5,7 +5,9 @@ return {
       lua = { "stylua" },
       fish = { "fish_indent" },
       sh = { "shfmt" },
-      python = { "black" }
+      python = { "black" },
+      c = { "clang-format" },
+      cpp = { "clang-format" },
     },
   }
 }

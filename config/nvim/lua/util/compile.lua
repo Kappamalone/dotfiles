@@ -58,12 +58,6 @@ local function open_rightmost_vsplit()
   return vim.api.nvim_get_current_win()
 end
 
--- Enforce a fixed width on a window
-local function enforce_width(win, width)
-  vim.wo[win].winfixwidth = true
-  vim.api.nvim_win_set_width(win, width)
-end
-
 ---------------------------------------------------------------------------
 -- Window styling
 ---------------------------------------------------------------------------
@@ -76,7 +70,6 @@ local function apply_window_style(win)
   vim.wo[win].relativenumber = false
   vim.wo[win].signcolumn     = "no"
   vim.wo[win].foldcolumn     = "0"
-  vim.wo[win].winfixwidth    = true
 end
 
 ---------------------------------------------------------------------------
@@ -120,7 +113,6 @@ function M.run()
     return
   end
 
-  local target_width = math.floor(vim.o.columns * 0.40)
   local cur_win = vim.api.nvim_get_current_win()
 
   -------------------------------------------------------------------------
@@ -134,7 +126,6 @@ function M.run()
       win = open_rightmost_vsplit()
       vim.api.nvim_win_set_buf(win, compile_buf)
       apply_window_style(win)
-      enforce_width(win, target_width)
     end
 
     -- Clear old output
@@ -152,7 +143,6 @@ function M.run()
     vim.api.nvim_buf_set_name(compile_buf, "[compile]")
 
     apply_window_style(win)
-    enforce_width(win, target_width)
   end
 
   -- Restore focus
@@ -257,7 +247,6 @@ function M.toggle()
 
   vim.api.nvim_win_set_buf(new_win, compile_buf)
   apply_window_style(new_win)
-  enforce_width(new_win, math.floor(vim.o.columns * 0.40))
 
   if vim.api.nvim_win_is_valid(cur_win) then
     vim.api.nvim_set_current_win(cur_win)

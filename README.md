@@ -47,3 +47,4 @@ TODO: need to setup commands to set tab local project root dir
     ● lang.git  cmp-git  nvim-treesitter  nvim-cmp
 ```
 ```
+

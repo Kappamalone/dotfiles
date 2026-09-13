@@ -7,6 +7,11 @@ local map = vim.keymap.set
 -- For C++
 vim.keymap.set("n","<leader>ch", "<cmd>LspClangdSwitchSourceHeader<cr>",{ desc = "Switch Source/Header (C/C++)" })
 
+vim.keymap.del({ "n", "x" }, "<leader>cf")
+vim.keymap.set({ "n", "x" }, "<leader>cf", function()
+  require("conform").format({ bufnr = 0, lsp_format = "fallback" })
+end, { desc = "Format file" })
+
 -- No highlight
 vim.keymap.set("n", "<leader>h", "<cmd>nohlsearch<cr>", { desc = "No highlight"})
 
@@ -57,9 +62,8 @@ vim.keymap.set("n", "q", "<nop>")
 vim.keymap.set("n", "@", "<nop>")
 
 -- Swap step over / step out for DAP
-local dap = require("dap")
-vim.keymap.set("n", "<leader>do", dap.step_over, { desc = "Step Over" })
-vim.keymap.set("n", "<leader>dO", dap.step_out,  { desc = "Step Out" })
+vim.keymap.set("n", "<leader>do", function() require("dap").step_over() end, { desc = "Step Over" })
+vim.keymap.set("n", "<leader>dO", function() require("dap").step_out() end, { desc = "Step Out" })
 
 -- Poor man's M-x compile
 vim.keymap.set("n", "<leader>oo", function() require("util.compile").run() end, { desc = "Compile: ./compile.sh" })
@@ -72,7 +76,7 @@ local debugging = require("util.debugging")
 
 vim.keymap.set("n", "<leader>dn", debugging.set_debug_binary, { desc = "Set debug binary" })
 vim.keymap.set("n", "<leader>dm", debugging.set_core_directory, { desc = "Set core directory" })
-vim.keymap.set("n", "<leader>dd", debugging.dap_run, { desc = "DAP: Debug binary" })
+vim.keymap.set("n", "<leader>dd", debugging.gdb_terminal, { desc = "DAP: Debug binary" })
 vim.keymap.set("n", "<leader>dD", debugging.dap_run_latest_core, { desc = "DAP: Debug latest core" })
 vim.keymap.set("n", "<leader>da", debugging.dap_run_with_args, { desc = "DAP: Debug binary with args" })
 

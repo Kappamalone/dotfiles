@@ -32,13 +32,13 @@ vim.api.nvim_create_autocmd({ "FileType", "BufEnter" }, {
   end,
 })
 
--- Toggle ClaudeCode from inside its terminal buffer with `jk`
+-- Move to the window on the left from inside the ClaudeCode terminal with `jk`
 vim.api.nvim_create_autocmd("TermOpen", {
   callback = function(event)
     local buf = event.buf
     local name = vim.api.nvim_buf_get_name(buf)
     if vim.bo[buf].buftype == "terminal" and name:match("claude") then
-      vim.keymap.set("t", "jk", "<cmd>ClaudeCode<cr>", {
+      vim.keymap.set("t", "jk", "<C-\\><C-n><C-w>h", {
         buffer = buf,
         silent = true,
       })

@@ -9,8 +9,8 @@
 #
 
 set -euo pipefail
-git config user.name "Kappamalone"
-git config user.email "uzman.zawahir1@gmail.com"
+# git config user.name "Kappamalone"
+# git config user.email "uzman.zawahir1@gmail.com"
 
 DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "Dotfiles directory: $DOTFILES_DIR"
@@ -225,3 +225,5 @@ install_scripting_tools() {
 
 install_personal_sh
 install_scripting_tools
+
+# TODO: create an install gh cli

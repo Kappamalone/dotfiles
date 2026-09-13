@@ -12,8 +12,8 @@ return {
       vim.opt.termguicolors = true
     end,
     keys = {
-      -- Explorer at project root (LazyVim-style)
       {
+        -- Explorer at project root (LazyVim-style)
         "<leader>fe",
         function()
           local api = require("nvim-tree.api")
@@ -22,17 +22,13 @@ return {
         end,
         desc = "Explorer NvimTree (Root Dir)",
       },
-      -- Explorer at current working directory
       {
         "<leader>fE",
-        function()
-          require("nvim-tree.api").tree.toggle({ path = vim.uv.cwd(), focus = true })
-        end,
-        desc = "Explorer NvimTree (cwd)",
+        "<cmd>NvimTreeFindFile!<cr>",
+        desc = "Explorer NvimTree (Find Current File)",
       },
-
-      { "<leader>e", "<leader>fe", desc = "Explorer NvimTree (Root Dir)", remap = true },
-      { "<leader>E", "<leader>fE", desc = "Explorer NvimTree (cwd)",     remap = true },
+      { "<leader>e", "<leader>fe", desc = "Explorer NvimTree (Root Dir)",         remap = true },
+      { "<leader>E", "<leader>fE", desc = "Explorer NvimTree (Find Current File)", remap = true },
     },
     opts = {
       update_cwd = false,

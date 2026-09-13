@@ -9,6 +9,9 @@
 alias gds="git diff --staged"
 alias ggs="git status"
 
+# editor: lean from-scratch nvim config for huge repos (no git-shelling plugins)
+alias speedvim="NVIM_APPNAME=nvim-lean nvim"
+
 # prompt
 parse_git_branch() {
   git branch 2>/dev/null | sed -n '/\* /s///p'

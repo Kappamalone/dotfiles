@@ -1,6 +1,6 @@
 return {
   "ldelossa/gh.nvim",
-  lazy = false,
+  cmd = { "GH", "GHRequestedReview", "GHOpenPR", "GHReviewPR", "GHPreviewIssue", "GHOpenToPR" },
   keys = {
     {
       "<leader>Gv", "<cmd>GHRequestedReview<cr>", desc = "Github: requested reviews",
