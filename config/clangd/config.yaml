@@ -6,3 +6,9 @@ Completion:
   ArgumentLists: Delimiters
   # CodePatterns: None            # ← disables 'for/if/...~' pattern suggestions
   # Optional: make function calls insert only () without placeholders:
+---
+# clang's driver doesn't know .ipp/.tpp/.tcc, so clangd can't build an AST ("invalid AST")
+If:
+  PathMatch: [".*\\.(ipp|tpp|tcc|inl)$"]
+CompileFlags:
+  Add: [-xc++]

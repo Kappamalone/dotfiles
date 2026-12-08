@@ -153,8 +153,14 @@ install_rg_if_missing() {
 
   echo "⬇️  Installing ripgrep (static musl) into $USR_BIN ..."
   tmpd="$(mktemp -d)"
+  # Resolve the tag rather than hardcoding it: a pinned version under
+  # /releases/latest/download/ 404s the moment upstream cuts a new release.
+  local rg_tag
+  rg_tag="$(curl -fsSL https://api.github.com/repos/BurntSushi/ripgrep/releases/latest \
+            | grep '"tag_name"' | head -n1 | cut -d'"' -f4)"
+  rg_tag="${rg_tag:-15.2.0}"
   if curl -fsSL \
-      "https://github.com/BurntSushi/ripgrep/releases/latest/download/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" \
+      "https://github.com/BurntSushi/ripgrep/releases/download/${rg_tag}/ripgrep-${rg_tag}-x86_64-unknown-linux-musl.tar.gz" \
       -o "$tmpd/rg.tgz"; then
     tar -xzf "$tmpd/rg.tgz" -C "$tmpd"
     rgpath="$(find "$tmpd" -type f -name rg -perm -u+x | head -n1 || true)"

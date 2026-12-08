@@ -1,6 +1,7 @@
 return {
   {
     "ojroques/nvim-osc52",
+    enabled = false,
     event = "VeryLazy",
     config = function(_, opts)
       local osc52 = require("osc52")

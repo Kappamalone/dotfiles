@@ -9,7 +9,13 @@ vim.keymap.set("n","<leader>ch", "<cmd>LspClangdSwitchSourceHeader<cr>",{ desc =
 
 vim.keymap.del({ "n", "x" }, "<leader>cf")
 vim.keymap.set({ "n", "x" }, "<leader>cf", function()
-  require("conform").format({ bufnr = 0, lsp_format = "fallback" })
+  -- Java goes through headless IntelliJ (~5s), so run it async with a long timeout
+  require("conform").format({
+    bufnr = 0,
+    lsp_format = "fallback",
+    async = vim.bo.filetype == "java",
+    timeout_ms = 60000,
+  })
 end, { desc = "Format file" })
 
 -- No highlight

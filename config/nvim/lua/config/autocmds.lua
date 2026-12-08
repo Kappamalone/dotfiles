@@ -45,3 +45,14 @@ vim.api.nvim_create_autocmd("TermOpen", {
     end
   end,
 })
+
+-- claudecode.nvim force-resizes its terminal to split_width_percentage after
+-- closing a diff tab (diff.lua _cleanup_diff_state), which unbalances splits.
+-- Re-equalize once that synchronous cleanup has finished.
+vim.api.nvim_create_autocmd("TabClosed", {
+  callback = function()
+    vim.schedule(function()
+      vim.cmd("wincmd =")
+    end)
+  end,
+})
