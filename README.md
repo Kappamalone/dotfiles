@@ -32,8 +32,7 @@ TODO: need to setup commands to set tab local project root dir
 
 ```
 ```
-  Enabled Plugins: (8)
-    ● ai.claudecode  claudecode.nvim
+  Enabled Plugins: (7)
     ● coding.blink  blink.cmp  friendly-snippets  blink.compat  catppuccin
     ● coding.mini-surround  mini.surround
     ● dap.core  mason-nvim-dap.nvim  mason.nvim  nvim-dap  nvim-dap-ui  nvim-dap-virtual-text  nvim-nio

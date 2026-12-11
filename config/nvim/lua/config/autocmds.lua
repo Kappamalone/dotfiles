@@ -32,27 +32,16 @@ vim.api.nvim_create_autocmd({ "FileType", "BufEnter" }, {
   end,
 })
 
--- Move to the window on the left from inside the ClaudeCode terminal with `jk`
+-- Move to the window on the left from inside the OpenCode terminal with `jk`
 vim.api.nvim_create_autocmd("TermOpen", {
   callback = function(event)
     local buf = event.buf
     local name = vim.api.nvim_buf_get_name(buf)
-    if vim.bo[buf].buftype == "terminal" and name:match("claude") then
+    if vim.bo[buf].buftype == "terminal" and name:match("opencode") then
       vim.keymap.set("t", "jk", "<C-\\><C-n><C-w>h", {
         buffer = buf,
         silent = true,
       })
     end
-  end,
-})
-
--- claudecode.nvim force-resizes its terminal to split_width_percentage after
--- closing a diff tab (diff.lua _cleanup_diff_state), which unbalances splits.
--- Re-equalize once that synchronous cleanup has finished.
-vim.api.nvim_create_autocmd("TabClosed", {
-  callback = function()
-    vim.schedule(function()
-      vim.cmd("wincmd =")
-    end)
   end,
 })

@@ -13,6 +13,11 @@ return {
           ghost_text = { enabled = false },
         },
       },
+      sources = {
+        per_filetype = {
+          opencode_ask = { "lsp", "buffer" },
+        },
+      },
     },
   },
 }
